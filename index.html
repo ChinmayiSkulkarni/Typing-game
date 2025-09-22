@@ -1,0 +1,184 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Sentence Typing Game</title>
+  <style>
+    body {font-family: sans-serif; background:#111; color:#eee; display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+    .game {max-width:700px;padding:20px;border:1px solid #333;border-radius:12px;background:#1b1b1b;box-shadow:0 8px 20px rgba(0,0,0,.6)}
+    #sentence {font-size:20px; line-height:1.6; margin-bottom:16px}
+    .char {padding:2px 1px;border-radius:4px}
+    .correct {color:#4ade80}
+    .incorrect {color:#f87171; background:rgba(248,113,113,0.1)}
+    #input {width:100%;padding:12px;font-size:18px;border-radius:8px;border:none;outline:none}
+    .stats {margin-top:12px;font-size:14px;display:flex;justify-content:space-between;color:#aaa}
+  </style>
+</head>
+<body>
+<div class="game">
+  <div id="sentence"></div>
+  <input id="input" placeholder="Type the sentence..." autocomplete="off" />
+  <div class="stats">
+    <div>Accuracy: <span id="accuracy">100%</span></div>
+    <div>WPM: <span id="wpm">0</span></div>
+    <div>Time: <span id="time">0s</span></div>
+  </div>
+</div>
+
+<script>
+const SENTENCES = [
+  "Practice makes progress, not perfection.",
+  "Typing quickly requires focus and rhythm.",
+  "Smart coders debug as they build their projects.",
+  "Creativity comes from consistent effort and curiosity."
+];
+
+let sentence = "";
+let startTime = null, timerId = null;
+const sentenceDiv = document.getElementById("sentence");
+const input = document.getElementById("input");
+const accuracyEl = document.getElementById("accuracy");
+const wpmEl = document.getElementById("wpm");
+const timeEl = document.getElementById("time");
+
+function loadSentence(){
+  sentence = SENTENCES[Math.floor(Math.random()*SENTENCES.length)];
+  sentenceDiv.innerHTML = "";
+  for(let ch of sentence){
+    const span = document.createElement("span");
+    span.textContent = ch;
+    span.classList.add("char");
+    sentenceDiv.appendChild(span);
+  }
+  input.value = "";
+  input.focus();
+  startTime = null;
+  clearInterval(timerId);
+  timeEl.textContent = "0s";
+  accuracyEl.textContent = "100%";
+  wpmEl.textContent = "0";
+}
+
+function updateStats(){
+  const elapsed = (Date.now()-startTime)/1000 || 1;
+  timeEl.textContent = Math.floor(elapsed)+"s";
+  const typed = input.value.length;
+  const correct = [...input.value].filter((ch,i)=>ch===sentence[i]).length;
+  const acc = Math.round((correct/typed)*100) || 100;
+  accuracyEl.textContent = acc+"%";
+  const wpm = Math.round((typed/5) / (elapsed/60));
+  wpmEl.textContent = isFinite(wpm)?wpm:0;
+}
+
+input.addEventListener("input", ()=>{
+  if(!startTime){
+    startTime = Date.now();
+    timerId = setInterval(updateStats, 1000);
+  }
+  const chars = sentenceDiv.querySelectorAll(".char");
+  const typed = input.value.split("");
+  chars.forEach((span,i)=>{
+    if(typed[i]==null){ span.classList.remove("correct","incorrect"); }
+    else if(typed[i]===span.textContent){ span.classList.add("correct"); span.classList.remove("incorrect"); }
+    else { span.classList.add("incorrect"); span.classList.remove("correct"); }
+  });
+  updateStats();
+  if(input.value === sentence){ clearInterval(timerId); alert("🎉 Completed!"); loadSentence(); }
+});
+
+document.addEventListener("DOMContentLoaded", loadSentence);
+</script>
+</body>
+</html>
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Sentence Typing Game</title>
+  <style>
+    body {font-family: sans-serif; background:#111; color:#eee; display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+    .game {max-width:700px;padding:20px;border:1px solid #333;border-radius:12px;background:#1b1b1b;box-shadow:0 8px 20px rgba(0,0,0,.6)}
+    #sentence {font-size:20px; line-height:1.6; margin-bottom:16px}
+    .char {padding:2px 1px;border-radius:4px}
+    .correct {color:#4ade80}
+    .incorrect {color:#f87171; background:rgba(248,113,113,0.1)}
+    #input {width:100%;padding:12px;font-size:18px;border-radius:8px;border:none;outline:none}
+    .stats {margin-top:12px;font-size:14px;display:flex;justify-content:space-between;color:#aaa}
+  </style>
+</head>
+<body>
+<div class="game">
+  <div id="sentence"></div>
+  <input id="input" placeholder="Type the sentence..." autocomplete="off" />
+  <div class="stats">
+    <div>Accuracy: <span id="accuracy">100%</span></div>
+    <div>WPM: <span id="wpm">0</span></div>
+    <div>Time: <span id="time">0s</span></div>
+  </div>
+</div>
+
+<script>
+const SENTENCES = [
+  "Practice makes progress, not perfection.",
+  "Typing quickly requires focus and rhythm.",
+  "Smart coders debug as they build their projects.",
+  "Creativity comes from consistent effort and curiosity."
+];
+
+let sentence = "";
+let startTime = null, timerId = null;
+const sentenceDiv = document.getElementById("sentence");
+const input = document.getElementById("input");
+const accuracyEl = document.getElementById("accuracy");
+const wpmEl = document.getElementById("wpm");
+const timeEl = document.getElementById("time");
+
+function loadSentence(){
+  sentence = SENTENCES[Math.floor(Math.random()*SENTENCES.length)];
+  sentenceDiv.innerHTML = "";
+  for(let ch of sentence){
+    const span = document.createElement("span");
+    span.textContent = ch;
+    span.classList.add("char");
+    sentenceDiv.appendChild(span);
+  }
+  input.value = "";
+  input.focus();
+  startTime = null;
+  clearInterval(timerId);
+  timeEl.textContent = "0s";
+  accuracyEl.textContent = "100%";
+  wpmEl.textContent = "0";
+}
+
+function updateStats(){
+  const elapsed = (Date.now()-startTime)/1000 || 1;
+  timeEl.textContent = Math.floor(elapsed)+"s";
+  const typed = input.value.length;
+  const correct = [...input.value].filter((ch,i)=>ch===sentence[i]).length;
+  const acc = Math.round((correct/typed)*100) || 100;
+  accuracyEl.textContent = acc+"%";
+  const wpm = Math.round((typed/5) / (elapsed/60));
+  wpmEl.textContent = isFinite(wpm)?wpm:0;
+}
+
+input.addEventListener("input", ()=>{
+  if(!startTime){
+    startTime = Date.now();
+    timerId = setInterval(updateStats, 1000);
+  }
+  const chars = sentenceDiv.querySelectorAll(".char");
+  const typed = input.value.split("");
+  chars.forEach((span,i)=>{
+    if(typed[i]==null){ span.classList.remove("correct","incorrect"); }
+    else if(typed[i]===span.textContent){ span.classList.add("correct"); span.classList.remove("incorrect"); }
+    else { span.classList.add("incorrect"); span.classList.remove("correct"); }
+  });
+  updateStats();
+  if(input.value === sentence){ clearInterval(timerId); alert("🎉 Completed!"); loadSentence(); }
+});
+
+document.addEventListener("DOMContentLoaded", loadSentence);
+</script>
+</body>
+</html>
